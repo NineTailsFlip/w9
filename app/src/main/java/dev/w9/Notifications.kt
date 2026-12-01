@@ -10,8 +10,10 @@ import android.os.SystemClock
 import dev.w9.alarm.Alarm
 import dev.w9.alarm.AlarmReceiver
 import dev.w9.alarm.AlarmStore
+import dev.w9.ring.RingAction
 import dev.w9.ring.RingActivity
 import dev.w9.ring.RingController
+import dev.w9.ring.RingKeys
 import dev.w9.timer.Stopwatch
 import dev.w9.timer.TimerItem
 import dev.w9.timer.TimerStore
@@ -19,6 +21,7 @@ import dev.w9.ui.AlarmsActivity
 import dev.w9.ui.Format
 import dev.w9.ui.StopwatchActivity
 import dev.w9.ui.TimersActivity
+import life.furrer.nine.core.util.OuterScreen
 
 /** W9's notifications: the ringing one (its full-screen intent is what puts the alarm over the
  *  lock screen), a snoozed alarm, a missed one, each running timer and the running stopwatch. */
@@ -98,6 +101,7 @@ object Notifications {
                     .setContentText(alarm.label.ifEmpty { "Snooze ${alarm.snoozeMinutes} min" })
                     .addAction(Notification.Action.Builder(null, "Snooze", broadcast(context, AlarmReceiver.ACTION_SNOOZE, alarm.id, 10_000 + alarm.id)).build())
                     .addAction(Notification.Action.Builder(null, "Stop", broadcast(context, AlarmReceiver.ACTION_DISMISS, alarm.id, 20_000 + alarm.id)).build())
+                outerKeys(context, builder, isTimer = false, stop = 1, snooze = 0)
             }
             is RingController.TimerRing -> {
                 val timer = TimerStore.timer(context, item.timerId)
@@ -105,10 +109,23 @@ object Notifications {
                     .setContentText(timer?.label?.ifEmpty { null } ?: timer?.let { "Timer · " + Format.lengthWords(it.lengthMs) } ?: "Timer")
                     .addAction(Notification.Action.Builder(null, "Stop", broadcast(context, AlarmReceiver.ACTION_STOP_TIMER, item.timerId, 30_000 + item.timerId)).build())
                     .addAction(Notification.Action.Builder(null, "+1 min", broadcast(context, AlarmReceiver.ACTION_TIMER_PLUS_MINUTE, item.timerId, 40_000 + item.timerId)).build())
+                outerKeys(context, builder, isTimer = true, stop = 0, snooze = -1)
             }
             null -> builder.setContentTitle("Alarm")
         }
         return builder.build()
+    }
+
+    /** The keys of a flip phone's outer screen, which work with the lid closed: the main key stops,
+     *  the side keys do what they do on the ringing screen ([RingKeys.fromSetting]: for a timer
+     *  "snooze" stops it). [stop] and [snooze] are those actions' indexes, -1 for none. */
+    private fun outerKeys(context: Context, builder: Notification.Builder, isTimer: Boolean, stop: Int, snooze: Int) {
+        val side = when (RingKeys.fromSetting(Prefs.sideKeys(context), isTimer)) {
+            RingAction.DISMISS -> stop
+            RingAction.SNOOZE -> snooze
+            RingAction.PLUS_MINUTE, RingAction.NONE -> -1
+        }
+        OuterScreen.keys(builder, main = stop, side = side)
     }
 
     // ── Snoozed and missed alarms ──────────────────────────────────────────────────────────

@@ -30,7 +30,9 @@ NineTailsFlip's LineageOS for the ALT AT-M140 it replaces the stock clock.
   notification. A sound that can't be played rings as beeps instead, so an alarm is never
   silent by accident.
 - **Hardware keys while ringing:** OK or green stops; Back, red, the left soft key, the side keys
-  or closing the lid snooze (Settings chooses what the side keys and the lid do).
+  or closing the lid snooze (Settings chooses what the side keys and the lid do). On a flip
+  phone's outer screen, with the lid closed, the main key stops and the side keys do the same
+  as here (the ringing notification says so with nine-core's `OuterScreen`).
 - **Timers:** several at once, typed as on a microwave (`5` `0` `0` is 5:00), each with a
   counting-down notification (pause, +1 min, reset). They ring like an alarm.
 - **Stopwatch** to a tenth of a second, with laps, running on with the screen off.
