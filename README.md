@@ -41,13 +41,15 @@ NineTailsFlip's LineageOS for the ALT AT-M140 it replaces the stock clock.
 - **The standard intents** other apps and assistants use: `SET_ALARM`, `SET_TIMER`,
   `SHOW_ALARMS`, `SHOW_TIMERS`, `DISMISS_ALARM`, `SNOOZE_ALARM`, `DISMISS_TIMER`.
 - Settings: alarm volume, getting louder, auto-silence, default snooze, the keys, the timers'
-  sound; Backup exports the alarms and cities with the settings. Updates from GitHub Releases.
+  sound; Backup exports the alarms and cities with the settings.
+- **Updates** from GitHub Releases come through the phone's Settings → Updates, with the other
+  Nine apps.
 
 ## Installation
 
 Download the APK from [Releases](https://github.com/NineTailsFlip/w9/releases/latest) and
-install it. After that W9 checks for a new release once a day and offers it. Settings → Updates
-turns the check off or runs it now.
+install it. On NineTailsFlip's LineageOS, new releases come through the phone's Settings →
+Updates, which updates every Nine app from one place; W9 doesn't check for updates itself.
 
 W9 needs notifications to ring (that is what puts an alarm over the lock screen); it asks on
 first start. Settings → Android shows whether notifications, the full-screen alarm and exact
@@ -105,7 +107,7 @@ Releases are built by GitHub Actions from a `v<versionName>` tag — see
 | `app/src/main/java/dev/w9/world` | The world clock's cities (from Android's time zone data) |
 | `app/src/main/java/dev/w9/ui` | The screens |
 | `app/src/main/java/dev/w9/api` | The `android.provider.AlarmClock` intents |
-| `nine-core/` | Git submodule: [nine-core](https://github.com/NineTailsFlip/nine-core) — the Nine suite's `core/` and `update/`. After a change there: `git -C nine-core pull` and commit the pointer |
+| `nine-core/` | Git submodule: [nine-core](https://github.com/NineTailsFlip/nine-core) — the Nine suite's `core/` and `update/` (the setup's look, and how Settings finds W9's releases). After a change there: `git -C nine-core pull` and commit the pointer |
 
 ## Requirements and limitations
 

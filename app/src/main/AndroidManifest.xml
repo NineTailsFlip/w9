@@ -26,6 +26,9 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:defaultToDeviceProtectedStorage="true">
 
+        <!-- W9 updates through the phone's Settings → Updates, from this repository's releases. -->
+        <meta-data android:name="nine.update.repo" android:value="NineTailsFlip/w9" />
+
         <!-- The launcher entry: the time, the next alarm, and the four parts. -->
         <activity
             android:name=".ui.HomeActivity"

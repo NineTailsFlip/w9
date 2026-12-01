@@ -11,7 +11,6 @@ import dev.w9.alarm.AlarmScheduler
 import dev.w9.timer.TimerScheduler
 import dev.w9.ui.AlarmEditActivity
 import dev.w9.ui.SoundPickerActivity
-import io.github.ninetailsflip.update.updatesSection
 import life.furrer.nine.core.NineSurface
 import life.furrer.nine.core.settings.NineSettingsActivity
 import life.furrer.nine.core.settings.SettingsScreen
@@ -91,7 +90,6 @@ class SettingsActivity : NineSettingsActivity() {
                 startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
             }
         }
-        updatesSection(screen, this, ::refresh)
     }
 
     private fun notificationsAllowed(): Boolean = getSystemService(NotificationManager::class.java).areNotificationsEnabled()
