@@ -16,9 +16,10 @@ import android.provider.Settings
 import android.util.Log
 import dev.w9.alarm.Alarm
 
-/** The sound and the vibration of whatever rings, on the alarm stream (so the phone's alarm
- *  volume sets how loud, and Do Not Disturb lets it through as it lets alarms through). The
- *  volume can rise from quiet to full over a few seconds. During a call it only beeps quietly. */
+/** The sound and the vibration of whatever rings, on the alarm stream (Do Not Disturb lets it
+ *  through as it lets alarms through). An alarm rings at full volume: the alarm stream is turned
+ *  all the way up when it starts. The sound can rise from quiet to full over a few seconds if
+ *  Settings asks for it. During a call it only beeps quietly. */
 class Player(private val context: Context) {
     private val handler = Handler(Looper.getMainLooper())
     private val audio = context.getSystemService(AudioManager::class.java)
@@ -46,6 +47,7 @@ class Player(private val context: Context) {
             if (inCall) {
                 beeper = Beeper(ATTRIBUTES).apply { setVolume(IN_CALL_VOLUME); play() }
             } else {
+                alarmStreamAtFull()
                 media = createMediaPlayer(sound?.let(Uri::parse) ?: Settings.System.DEFAULT_ALARM_ALERT_URI)
                 if (media == null) beeper = Beeper(ATTRIBUTES).apply { play() }
                 if (gradualSeconds > 0) {
@@ -77,6 +79,14 @@ class Player(private val context: Context) {
         vibrating = false
         focus?.let { audio.abandonAudioFocusRequest(it) }
         focus = null
+    }
+
+    private fun alarmStreamAtFull() {
+        val max = audio.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+        if (audio.getStreamVolume(AudioManager.STREAM_ALARM) < max) {
+            runCatching { audio.setStreamVolume(AudioManager.STREAM_ALARM, max, 0) }
+                .onFailure { Log.w("W9", "Can't turn the alarm volume up", it) }
+        }
     }
 
     private fun setVolume(volume: Float) {

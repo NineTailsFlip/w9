@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.ninetailsflip.w9"
         minSdk = 34
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
     }
 
     if (hasKeystore) {
@@ -70,6 +70,9 @@ android {
         // targetSdk 34 is deliberate: the Nine suite targets exactly the Android 14 keypad phones
         // it's tested on. Lint only flags it where a newer platform is installed (CI runners).
         disable += "OldTargetApi"
+        // Dependency versions are pinned on purpose; lint only learns of newer ones where it can
+        // look them up, which made the same code pass or fail by the day.
+        disable += "GradleDependency"
         warningsAsErrors = true
         abortOnError = true
     }

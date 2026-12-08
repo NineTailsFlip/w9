@@ -25,8 +25,8 @@ NineTailsFlip's LineageOS for the ALT AT-M140 it replaces the stock clock.
   in the status bar and on the lock screen), scheduled again after a restart — already before
   the first unlock, as W9 keeps its data in device-protected storage — and after a change of
   time or time zone and an update. The ringing screen comes over the lock screen and turns the
-  screen on (a full-screen notification), on the alarm volume, getting louder over a few
-  seconds if you like, and stops by itself after a set time, leaving a "missed alarm"
+  screen on (a full-screen notification), always at full volume (the alarm stream is turned
+  all the way up), getting louder over a few seconds if you like, and stops by itself after a set time, leaving a "missed alarm"
   notification. A sound that can't be played rings as beeps instead, so an alarm is never
   silent by accident.
 - **Hardware keys while ringing:** OK or green stops; Back, red, the left soft key, the side keys
@@ -40,7 +40,7 @@ NineTailsFlip's LineageOS for the ALT AT-M140 it replaces the stock clock.
   their offset and day.
 - **The standard intents** other apps and assistants use: `SET_ALARM`, `SET_TIMER`,
   `SHOW_ALARMS`, `SHOW_TIMERS`, `DISMISS_ALARM`, `SNOOZE_ALARM`, `DISMISS_TIMER`.
-- Settings: alarm volume, getting louder, auto-silence, default snooze, the keys, the timers'
+- Settings: getting louder, auto-silence, default snooze, the keys, the timers'
   sound; Backup exports the alarms and cities with the settings.
 - **Updates** from GitHub Releases come through the phone's Settings → Updates, with the other
   Nine apps.

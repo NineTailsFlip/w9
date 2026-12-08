@@ -3,7 +3,6 @@ package dev.w9
 import android.app.AlarmManager
 import android.app.NotificationManager
 import android.content.Intent
-import android.media.AudioManager
 import android.net.Uri
 import android.provider.Settings
 import dev.w9.alarm.Alarm
@@ -20,16 +19,7 @@ import life.furrer.nine.core.settings.SettingsScreen
 class SettingsActivity : NineSettingsActivity() {
 
     override fun buildAppSections(screen: SettingsScreen, surface: NineSurface) {
-        val audio = getSystemService(AudioManager::class.java)
         screen.section("Alarms") {
-            intRange(
-                label = "Alarm volume",
-                min = audio.getStreamMinVolume(AudioManager.STREAM_ALARM).coerceAtLeast(1),
-                max = audio.getStreamMaxVolume(AudioManager.STREAM_ALARM),
-                get = { audio.getStreamVolume(AudioManager.STREAM_ALARM) },
-                set = { audio.setStreamVolume(AudioManager.STREAM_ALARM, it, AudioManager.FLAG_PLAY_SOUND) },
-                render = { "$it of ${audio.getStreamMaxVolume(AudioManager.STREAM_ALARM)}" },
-            )
             choice(
                 label = "Getting louder",
                 options = { Prefs.GRADUAL_CHOICES },

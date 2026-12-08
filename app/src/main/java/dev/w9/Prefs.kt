@@ -37,7 +37,7 @@ object Prefs {
     fun setAutoSilenceMinutes(context: Context, minutes: Int) = of(context).edit().putInt(KEY_AUTO_SILENCE, minutes).apply()
 
     /** Seconds the sound takes to rise to full volume; 0 starts at full volume. */
-    fun gradualSeconds(context: Context): Int = of(context).getInt(KEY_GRADUAL, 10)
+    fun gradualSeconds(context: Context): Int = of(context).getInt(KEY_GRADUAL, 0)
     fun setGradualSeconds(context: Context, seconds: Int) = of(context).edit().putInt(KEY_GRADUAL, seconds).apply()
 
     /** The volume keys and the camera key on the side. */
